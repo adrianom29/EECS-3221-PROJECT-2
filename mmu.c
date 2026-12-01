@@ -4,7 +4,6 @@
 
 //consts
 #define PAGE_SIZE 256
-#define NUM_PAGES 256
 #define TLB_SIZE 16
 
 //structs
@@ -185,12 +184,12 @@ MemoryItem translate(int logicalAddr){
     int offset = getOffset(logicalAddr);
 
     int frame = tlbLookup(pageNum);
-    if (frame != -1){
+    if (frame != -1){       //page does not appear in TLB
         tlbHits++;
     }
-    else{
+    else{       // page does not appear in TLB
         frame = pageTable[pageNum];
-        if (frame == -1){
+        if (frame == -1){   // page fault
             pageFaults++;
             frame = handlePageFault(pageNum);
         }
